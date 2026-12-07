@@ -914,6 +914,9 @@ output_repaint(struct weston_output *output_base,
 #if ENABLE_PAGEFLIP
 		if (output->retire_fence_fd >= 0)
 			close(output->retire_fence_fd);
+
+		if (!is_virtual_output && output->layer_none_commit)
+			output->prev_layer_none_commit = true;
 #else
 		if (output->retire_fence_fd >= 0) {
 			struct wl_event_loop *loop =
